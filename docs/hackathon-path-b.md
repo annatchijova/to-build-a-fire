@@ -83,7 +83,9 @@ The project flow was created in GitLab's UI, enabled, and exercised on MRs !1 an
 
 ### Trigger context compatibility
 
-The active project flow was reported enabled for **Mention**, **Assign**, and
+The active project flow was initially reported enabled for **Mention**,
+**Assign**, and **Assign reviewer**. On 2026-10-10, the project owner removed
+Mention from trigger 2984332; the active trigger now has only **Assign** and
 **Assign reviewer**. Live sessions were exercised through reviewer assignment;
 no Mention-triggered session has been verified. The checked-in flow maps
 `context:goal` directly to `merge_request_iid` for both MR fetch tools. GitLab's
@@ -91,11 +93,11 @@ no Mention-triggered session has been verified. The checked-in flow maps
 documents that Assign and Assign reviewer provide the resource IID as the goal,
 while Mention provides the comment text plus resource context. That means the
 current direct mapping is only demonstrated for assignment events; a Mention
-event may send a non-IID value to the tools. Keep Mention disabled for this flow
-until a deterministic, schema-checked context adapter extracts and validates
-the MR IID, or until a separate Mention flow is implemented and exercised. Do
-not let an agent infer an IID from arbitrary comment text and treat it as
-verified routing input.
+event may send a non-IID value to the tools. Mention is currently disabled for
+this flow. Keep it disabled until a deterministic, schema-checked context
+adapter extracts and validates the MR IID, or until a separate Mention flow is
+implemented and exercised. Do not let an agent infer an IID from arbitrary
+comment text and treat it as verified routing input.
 
 ## Path B submission evidence
 
