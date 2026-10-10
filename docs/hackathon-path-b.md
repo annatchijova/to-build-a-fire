@@ -81,6 +81,22 @@ GitLab UI flows run in CI/CD. The Flow Registry supports `require_tool_approval:
 
 The project flow was created in GitLab's UI, enabled, and exercised on MRs !1 and !2 with human approval before posting internal notes. The checked-in `.gitlab/duo/flows/attention-review.yml` is a repository copy; the project UI flow is the active object and is not automatically loaded from that path in this project. Keep them synchronized deliberately and revalidate after changes. Later flow/MCP configuration must be checked against the schema and permissions enabled on this project. References: [custom flow schema](https://docs.gitlab.com/user/duo_agent_platform/flows/custom_flows_schema/), [flow execution](https://docs.gitlab.com/user/duo_agent_platform/flows/execution/), [triggers](https://docs.gitlab.com/user/duo_agent_platform/triggers/), and [Duo MCP clients](https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_clients/).
 
+### Trigger context compatibility
+
+The active project flow was reported enabled for **Mention**, **Assign**, and
+**Assign reviewer**. Live sessions were exercised through reviewer assignment;
+no Mention-triggered session has been verified. The checked-in flow maps
+`context:goal` directly to `merge_request_iid` for both MR fetch tools. GitLab's
+[custom flow schema](https://docs.gitlab.com/user/duo_agent_platform/flows/custom_flows_schema/)
+documents that Assign and Assign reviewer provide the resource IID as the goal,
+while Mention provides the comment text plus resource context. That means the
+current direct mapping is only demonstrated for assignment events; a Mention
+event may send a non-IID value to the tools. Keep Mention disabled for this flow
+until a deterministic, schema-checked context adapter extracts and validates
+the MR IID, or until a separate Mention flow is implemented and exercised. Do
+not let an agent infer an IID from arbitrary comment text and treat it as
+verified routing input.
+
 ## Path B submission evidence
 
 - Original MIT project URL: `https://github.com/annatchijova/to-build-a-fire`.
