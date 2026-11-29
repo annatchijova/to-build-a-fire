@@ -6,7 +6,7 @@ Reversibility: two-way door; replace the static container or hosting target with
 
 ## Forces at the time
 
-- The project owner selected Google Cloud and Cloud Run for the hackathon deployment and Google Cloud bonus.
+- The project owner selected Google Cloud and Cloud Run for the project-sprint deployment and Google Cloud bonus.
 - The active local `gcloud` configuration names project `vigia-497422` and region `us-central1` (observed 2026-10-10). No traffic target, latency SLO, or spend ceiling has been stated.
 - The core currently emits versioned JSON Review Packages from GitLab CI. The repository has no web application or persistent data store.
 - A package may contain private repository paths, review notes, or other sensitive context. The public demonstration must not require sending package contents to the hosted service.
@@ -21,7 +21,7 @@ The initial deployment uses the configured project and region, scales to zero, a
 ## Alternatives rejected
 
 - **Public package-processing API:** it would send user-supplied review data to a server, require request authentication and abuse controls, and create a policy trust boundary that the current product does not need. Its strongest argument is that it could make CI integration easier.
-- **Cloud Storage static website:** it fits static hosting with less runtime machinery. Cloud Run is retained because the project owner explicitly chose it for the hackathon deployment and bonus; the portable static files remain easy to move later.
+- **Cloud Storage static website:** it fits static hosting with less runtime machinery. Cloud Run is retained because the project owner explicitly chose it for the project-sprint deployment and bonus; the portable static files remain easy to move later.
 - **GKE or a virtual machine:** either can serve the page, but adds cluster or host operations without a workload requirement that needs them. Their strongest argument is greater control over the runtime.
 
 ## Assumption this rests on

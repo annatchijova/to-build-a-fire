@@ -38,9 +38,9 @@ artifacts remain unchanged and inspectable as archived CI artifacts.
 ## Live GitLab run
 
 The project owner reported that snapshot pipeline
-[#2932600822](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2932600822)
+[#2932600822](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2932600822)
 passed and its `attention-router-mr-snapshot` job
-[#17075661487](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/jobs/17075661487)
+[#17075661487](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/jobs/17075661487)
 produced an artifact for MR !2 at head
 `e843e0d8128f5c6363d47e6272850fb709e4badc`. The only changed path was
 `src/auth.py`. The artifact reported `authorization-invariants: FAIL`, left

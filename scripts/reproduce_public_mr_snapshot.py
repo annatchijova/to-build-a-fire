@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from tbaf import gitlab_mr_snapshot as snapshot  # noqa: E402
 from tbaf.contract import ContractError  # noqa: E402
 
-PROJECT_PATH = "gitlab-ai-hackathon/transcend-october-2026/1688368/showcase"
+PROJECT_PATH = "gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase"
 PROJECT_ID = "87290826"
 SERVER_URL = "https://gitlab.com"
 

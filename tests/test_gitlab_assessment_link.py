@@ -12,7 +12,7 @@ from tbaf.link_assessment import link_assessment
 from tbaf.router import build_artifact
 
 
-PROJECT = "gitlab-ai-hackathon/transcend-october-2026/1688368/showcase"
+PROJECT = "gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase"
 MR_IID = 2
 BASE_SHA = "2a9e7f9b82b90d7d6a97bd9f24aa7db878c763f6"
 HEAD_SHA = "e843e0d8128f5c6363d47e6272850fb709e4badc"

@@ -7,10 +7,10 @@ the artifact by this documentation change.
 ## Provenance
 
 - **Source:** project owner report of GitLab pipeline and artifact output.
-- **Main pipeline:** [#2932516900](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2932516900), reported passed on `main` at commit prefix `28b44288` after merging MR !4.
-- **Snapshot pipeline:** [#2932600822](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2932600822).
-- **Snapshot job:** [17075661487](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/jobs/17075661487), `attention-router-mr-snapshot`; reported passed.
-- **Input MR:** [!2 — Seeded authorization boundary control](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/merge_requests/2).
+- **Main pipeline:** [#2932516900](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2932516900), reported passed on `main` at commit prefix `28b44288` after merging MR !4.
+- **Snapshot pipeline:** [#2932600822](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2932600822).
+- **Snapshot job:** [17075661487](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/jobs/17075661487), `attention-router-mr-snapshot`; reported passed.
+- **Input MR:** [!2 — Seeded authorization boundary control](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/merge_requests/2).
 - **Input head SHA:** `e843e0d8128f5c6363d47e6272850fb709e4badc`.
 - **Changed path:** `src/auth.py`.
 - **Temporary input:** `TBAF_MR_IID=2`; the owner reported deleting it with HTTP 204 and verifying it absent with HTTP 404.

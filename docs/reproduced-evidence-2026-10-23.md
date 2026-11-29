@@ -8,8 +8,8 @@ deployment attempt.
 
 The snapshot and assessment-link jobs kept their artifacts for one week. The
 artifacts behind the earlier records are no longer downloadable, including
-pipeline [#2935454761](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2935454761)
-and snapshot pipeline [#2932600822](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2932600822).
+pipeline [#2935454761](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2935454761)
+and snapshot pipeline [#2932600822](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2932600822).
 Their job logs require sign-in. The CI configuration now keeps these artifacts
 for one year; earlier artifacts cannot be restored.
 
@@ -22,7 +22,7 @@ for one year; earlier artifacts cannot be restored.
 - **Method:** the same `create_snapshot` code as the CI job. The only
   difference is that MR metadata comes from the public API without a job token.
   Two consecutive runs produced byte-identical output.
-- **Input MR:** [!2 — Seeded authorization boundary control (do not merge)](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/merge_requests/2), still open.
+- **Input MR:** [!2 — Seeded authorization boundary control (do not merge)](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/merge_requests/2), still open.
 - **Policy:** `examples/policy.json` at the commit above, digest
   `49cc222d887b249ceae3da8083407af4c918182cb0f74cabb3a46e3d635518e4`.
 
@@ -52,7 +52,7 @@ attested equivalent.
 
 ## First Cloud Run deployment
 
-- **Pipeline:** [#2979674219](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2979674219) on `main` at `5ac8c9342c8876be4bb92ef2b1e8fa68a6273b6b`.
+- **Pipeline:** [#2979674219](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2979674219) on `main` at `5ac8c9342c8876be4bb92ef2b1e8fa68a6273b6b`.
 - **Deploy job:** `deploy-cloud-run-review-explorer`. The first attempt failed;
   the retry (job 17405524347) succeeded.
 - **Deployment artifact:** revision `tbaf-review-explorer-00001-6cs`, URL

@@ -1,6 +1,6 @@
 # Demo video script — draft under three minutes
 
-Target runtime: **2:55**. Record in English for the hackathon. Use the project's
+Target runtime: **2:55**. Record in English for the project-sprint. Use the project's
 own interface and terminal output, no background music, and no unrelated
 company logos or marks. Keep the browser and terminal at readable zoom.
 

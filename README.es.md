@@ -121,15 +121,15 @@ sequenceDiagram
     Human-->>Router: Resolver incertidumbre consecuente y registrar disposición
 ```
 
-## Dirección para el hackathon
+## Dirección para el project-sprint
 
-TO BUILD A FIRE fue creado específicamente para GitLab Transcend: Life After Code y participa en **Track A — Start Fresh**, con autonomía Assisted. El proyecto Showcase de GitLab es el entorno de integración del hackathon; GitHub se mantiene sincronizado como espejo público.
+TO BUILD A FIRE fue creado específicamente para GitLab Transcend: Life After Code y participa en **Track A — Start Fresh**, con autonomía Assisted. El proyecto Showcase de GitLab es el entorno de integración del project-sprint; GitHub se mantiene sincronizado como espejo público.
 
 La evaluación prevista usa cambios sembrados y controles benignos: diffs generados, actualizaciones de dependencias, refactors sólo de formato, tests faltantes, ampliación de autorización en dos líneas, scanners eliminados, assertions debilitadas, umbral de coverage reducido, comandos de CI que terminan en `|| true` y evaluaciones Duo con SHA obsoleto frente al exacto. El inventario está en [`evaluation/corpus.json`](evaluation/corpus.json). Dos jobs de GitLab CI comprueban fixtures del contrato del router determinístico con [`evaluation/run_cases.py`](evaluation/run_cases.py) y del enlace de evaluaciones con [`evaluation/run_link_cases.py`](evaluation/run_link_cases.py). No miden la calidad de detección ni verifican la verdad de la completitud declarada por el mapper. [`test_gitlab_assessment_link.py`](tests/test_gitlab_assessment_link.py) también comprueba que se rechace una evaluación obsoleta y que una del SHA exacto se enlace sin cambiar el paquete determinístico. La evaluación completa busca medir casos críticos enviados a personas, escalaciones benignas innecesarias, minutos humanos frente a una línea base declarada y conclusiones no respaldadas. Todavía no hay métricas del producto.
 
 La demo prevista contrasta un cambio grande, mayormente generado, con un cambio mínimo de autorización y luego muestra la demanda de atención frente a la capacidad del equipo. Debería mostrar cómo la evidencia y los claims protegidos afectan el enrutamiento, sin afirmar que el sistema ya redujo el tiempo de revisión.
 
-El concepto se conecta con el ciclo post-código del hackathon GitLab Transcend:
+El concepto se conecta con el ciclo post-código del project-sprint GitLab Transcend:
 
 ```mermaid
 flowchart LR
@@ -144,7 +144,7 @@ flowchart LR
     MONITOR -. regresión .-> PLAN
 ```
 
-El objetivo es que un mismo recorrido de MR atraviese las nueve etapas con evidencia observable. La [matriz Track A / Assisted](docs/hackathon-track-a.md#nine-stage-coverage-contract) define qué prueba necesita cada etapa; todavía no afirma que las integraciones estén ejecutándose.
+El objetivo es que un mismo recorrido de MR atraviese las nueve etapas con evidencia observable. La [matriz Track A / Assisted](docs/project-sprint-track-a.md#nine-stage-coverage-contract) define qué prueba necesita cada etapa; todavía no afirma que las integraciones estén ejecutándose.
 
 ## Explorador de Review Packages
 
@@ -164,7 +164,7 @@ Abrí `http://localhost:18765`. El mismo visor también está en vivo en **https
 - `README.es.md` — versión en español de la descripción.
 - `TECHNICAL_README.md` — arquitectura propuesta, límites de decisión, modelo de evidencia y preguntas abiertas.
 - `TODO.md` — destino completo, niveles de construcción, invariantes y criterios de cierre.
-- `docs/hackathon-track-a.md` — contrato Track A / Assisted, evidencia por etapa, permisos requeridos y entregables del hackathon.
+- `docs/project-sprint-track-a.md` — contrato Track A / Assisted, evidencia por etapa, permisos requeridos y entregables del project-sprint.
 - `.gitlab/duo/flows/attention-review.yml` — configuración versionada del flow de mapeo de MR. El flow activo del proyecto es otro objeto en GitLab; hay que mantenerlo sincronizado antes de depender de su evaluación JSON estructurada.
 - `.gitlab-ci.yml` — SAST de GitLab en pipelines de MR, contrato, router de ejemplo, captura de MR en `main` y enlace condicional de evaluaciones Duo. Los hallazgos SAST del SHA exacto se incluyen como evidencia orientativa en Review Package v3; si el informe no está disponible, queda indicado y no cambia la ruta. Ver [`docs/sast-review-package.md`](docs/sast-review-package.md).
 - `web/` — interfaz local-first para explorar Review Packages y el snapshot registrado del MR !2.
@@ -198,7 +198,7 @@ flowchart LR
 | **3. Reparación aprobada y reevaluación** | Una reparación acotada crea una revisión separada con evidencia nueva, gates de release/deploy y monitoreo enlazados a la decisión original. |
 | **4. Cartera de repositorios** | Los equipos pueden aplicar políticas compatibles a repositorios relacionados, contemplar contratos y dependencias entre proyectos, y comparar esfuerzo y resultados medidos de revisión. Cualquier ajuste sigue siendo explicable y no puede debilitar en silencio la evidencia o política requerida. |
 
-El destino completo es un sistema de atención que contempla una cartera de repositorios, sigue el cambio desde su propuesta hasta la evidencia posterior al despliegue, dirige el juicio humano a claims consecuentes aún sin resolver y registra por qué cada acción fue permitida, enrutada o detenida. El plazo del hackathon modifica cuántos niveles se intentan; no cambia el criterio de finalización ni vuelve descartable un nivel incompleto. El [README técnico](TECHNICAL_README.md#destination-and-build-levels) detalla los límites de cada nivel, la evidencia de finalización y los invariantes que se heredan desde el primero.
+El destino completo es un sistema de atención que contempla una cartera de repositorios, sigue el cambio desde su propuesta hasta la evidencia posterior al despliegue, dirige el juicio humano a claims consecuentes aún sin resolver y registra por qué cada acción fue permitida, enrutada o detenida. El plazo del project-sprint modifica cuántos niveles se intentan; no cambia el criterio de finalización ni vuelve descartable un nivel incompleto. El [README técnico](TECHNICAL_README.md#destination-and-build-levels) detalla los límites de cada nivel, la evidencia de finalización y los invariantes que se heredan desde el primero.
 
 El lenguaje de implementación elegido es Python. El proyecto usa la licencia MIT; ver [LICENSE](LICENSE).
 
@@ -218,12 +218,12 @@ El [plan de construcción](TODO.md) detalla los niveles y sus criterios de cierr
 
 GitLab CI generó una captura de MR real, de sólo lectura, y ejecutó una verificación acotada de invariantes de autorización contra un control sembrado. Para el MR !2, sobre el head `e843e0d`, la verificación informó `FAIL`; el Review Package mantuvo el claim como `UNRESOLVED` y lo dirigió a `TARGETED_REVIEW`. La pipeline pasó porque produjo el recibo; eso no significa que el claim de autorización haya pasado.
 
-Después de aprobación humana, el flow Duo generó una evaluación candidata `tbaf.duo-assessment/v2`. El linker de `main` devolvió `status: linked` para la nota interna `3992319519`, sobre el SHA exacto del paquete y con `diff_coverage_status: complete`, en la pipeline [#2935454761](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2935454761). Es una asociación exacta observada en vivo, no una tasa de error medida; la API de notas no certifica la identidad del flow ni autentica por separado el origen declarado por el agente.
+Después de aprobación humana, el flow Duo generó una evaluación candidata `tbaf.duo-assessment/v2`. El linker de `main` devolvió `status: linked` para la nota interna `3992319519`, sobre el SHA exacto del paquete y con `diff_coverage_status: complete`, en la pipeline [#2935454761](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2935454761). Es una asociación exacta observada en vivo, no una tasa de error medida; la API de notas no certifica la identidad del flow ni autentica por separado el origen declarado por el agente.
 
-GitLab SAST corrió en la pipeline de MR [#2934776373](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2934776373) y produjo una observación candidata `bandit.B101` informativa. Review Package v3 ahora incluye datos acotados de informes SAST exitosos asociados al SHA exacto del MR. Los hallazgos siguen siendo orientativos y no alteran la ruta; ver [`docs/sast-review-package.md`](docs/sast-review-package.md).
+GitLab SAST corrió en la pipeline de MR [#2934776373](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2934776373) y produjo una observación candidata `bandit.B101` informativa. Review Package v3 ahora incluye datos acotados de informes SAST exitosos asociados al SHA exacto del MR. Los hallazgos siguen siendo orientativos y no alteran la ruta; ver [`docs/sast-review-package.md`](docs/sast-review-package.md).
 
 IAM/WIF de Google ya está configurado para el job de despliegue en Cloud Run. Los artefactos de snapshot y enlace de esas pipelines vencieron a la semana; el paquete del MR !2 se reconstruyó desde datos públicos con el mismo código del snapshot y quedó en [`docs/evidence/`](docs/evidence/). Coincide con la ruta, el resultado del check y el estado del claim registrados, pero no es un artefacto de CI y no incluye observaciones de Duo. Ahora esos jobs conservan los artefactos durante un año.
 
-La primera revisión de Cloud Run, `tbaf-review-explorer-00001-6cs`, se desplegó desde `5ac8c93` en la pipeline [#2979674219](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/1688368/showcase/-/pipelines/2979674219). Su health check devolvió HTTP 404 porque Cloud Run reserva `/healthz`. El MR !29 movió el endpoint a `/health`; la revisión `tbaf-review-explorer-00003-7hq` redesplegó con esa corrección, y `/health` ahora devuelve `200 ok` en la URL en vivo de arriba. GitLab sigue devolviendo HTTP 403 al proteger el entorno `cloud-run-demo` con el rol actual, y el monitoreo en ejecución más allá del health check todavía no existe. El [guion de demo](docs/demo-script.md) es anterior a este despliegue y todavía señala Cloud Run como pendiente; actualizarlo antes de grabar.
+La primera revisión de Cloud Run, `tbaf-review-explorer-00001-6cs`, se desplegó desde `5ac8c93` en la pipeline [#2979674219](https://gitlab.com/gitlab-ai-project-sprint/transcend-october-2026/1688368/showcase/-/pipelines/2979674219). Su health check devolvió HTTP 404 porque Cloud Run reserva `/healthz`. El MR !29 movió el endpoint a `/health`; la revisión `tbaf-review-explorer-00003-7hq` redesplegó con esa corrección, y `/health` ahora devuelve `200 ok` en la URL en vivo de arriba. GitLab sigue devolviendo HTTP 403 al proteger el entorno `cloud-run-demo` con el rol actual, y el monitoreo en ejecución más allá del health check todavía no existe. El [guion de demo](docs/demo-script.md) es anterior a este despliegue y todavía señala Cloud Run como pendiente; actualizarlo antes de grabar.
 
-Ver [`docs/hackathon-track-a.md`](docs/hackathon-track-a.md), la [evidencia del snapshot](docs/live-evidence-2026-10-09.md), la [evidencia del enlace v1](docs/live-e2e-assessment-link-2026-10-10.md), la [evidencia del enlace v2](docs/live-e2e-assessment-link-2026-10-11.md) la [evidencia SAST](docs/live-sast-2026-10-10.md) y la [evidencia reproducida y de despliegue](docs/reproduced-evidence-2026-10-23.md).
+Ver [`docs/project-sprint-track-a.md`](docs/project-sprint-track-a.md), la [evidencia del snapshot](docs/live-evidence-2026-10-09.md), la [evidencia del enlace v1](docs/live-e2e-assessment-link-2026-10-10.md), la [evidencia del enlace v2](docs/live-e2e-assessment-link-2026-10-11.md) la [evidencia SAST](docs/live-sast-2026-10-10.md) y la [evidencia reproducida y de despliegue](docs/reproduced-evidence-2026-10-23.md).
